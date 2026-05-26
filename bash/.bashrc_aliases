@@ -17,21 +17,28 @@ alias packagegrep="grep -nri --include=package.json"
 alias p="cd ~/projects"
 alias op="ls ~/projects | fzf"
 alias sb="source ~/.bashrc"
-alias p="cd ${PROJECTS_DIRECTORY}; browse ."
-alias d="cd \"${DESKTOP_DIRECTORY}\"; browse ."
+alias p="browse ${PROJECTS_DIRECTORY}"
+alias h="browse ${HOME}"
+alias d="browse ${DESKTOP_DIRECTORY}"
+alias w="browse ${WORKBENCH_DIRECTORY}"
 alias f="browse ."
 alias uuid='od -x /dev/urandom | head -1 | awk '\''{OFS="-"; print $2$3,$4,$5,$6,$7$8$9}'\'''
+alias firefox="/mnt/c/Program\ Files/Mozilla\ Firefox/firefox.exe"
 
 # Editors
-if [ $OSTYPE == "linux-gnu" ]; then
-    alias zed="zeditor"
-fi
+# if ! (grep -qi "microsoft\|wsl" /proc/version 2>/dev/null); then
+#    alias zed="zeditor"
+# fi
 
-alias psubl="cd ${PROJECTS_DIRECTORY}; browse .; subl -n ."
+alias psubl="browse ${PROJECTS_DIRECTORY}; subl -n ."
+alias wsubl="browse ${WORKBENCH_DIRECTORY}; subl -n ."
 alias subl="subl -n"
-alias pcode="cd ${PROJECTS_DIRECTORY}; browse .; code ."
-alias pnvim="cd ${PROJECTS_DIRECTORY}; browse .; nvim ."
-alias pzed="cd ${PROJECTS_DIRECTORY}; browse .; zed ."
+alias pcode="browse ${PROJECTS_DIRECTORY}; code ."
+alias hcode="browse ${HOME}; code ."
+alias pnvim="browse ${PROJECTS_DIRECTORY}; nvim ."
+alias wnvim="browse ${WORKBENCH_DIRECTORY}; nvim ."
+alias pzed="browse ${PROJECTS_DIRECTORY}; zed ."
+alias wzed="browse ${WORKBENCH_DIRECTORY}; zed ."
 
 # Scripts
 alias git-tags="python $PROJECTS_DIRECTORY/python-toolbox/git/fetch_tags.py "
@@ -41,14 +48,14 @@ alias cmds="cat ~/commands_templates | fzf"
 
 if [ $OSTYPE == "msys" ]; then
     alias stow='MSYS="winsymlinks:nativestrict" stow'
-    alias pidea="cd ${PROJECTS_DIRECTORY}; browse .; start idea64.exe ."
+    alias pidea="browse ${PROJECTS_DIRECTORY}; start idea64.exe ."
 else
     if grep -qi "microsoft\|wsl" /proc/version 2>/dev/null; then
         # Code spécifique à WSL
-        alias pidea="cd ${PROJECTS_DIRECTORY}; browse .; idea . > /dev/null 2>&1 &"
-        alias psubl="cd ${PROJECTS_DIRECTORY}; browse .; subl.exe -n ."
+        alias pidea=" browse ${PROJECTS_DIRECTORY}; idea . > /dev/null 2>&1 &"
+        alias psubl="browse ${PROJECTS_DIRECTORY}; subl.exe -n ."
     else
         # Code pour Linux natif
-        alias pidea="cd ${PROJECTS_DIRECTORY}; browse .; nohup idea . > /dev/null 2>&1 &"
+        alias pidea="browse ${PROJECTS_DIRECTORY}; nohup idea . > /dev/null 2>&1 &"
     fi
 fi
