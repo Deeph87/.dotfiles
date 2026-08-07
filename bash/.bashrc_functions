@@ -36,6 +36,12 @@ function browse() {
     cd "$directory";
 }
 
+function pcurs() {
+    local projects
+    projects=$(ls --color=never -ad ${PROJECTS_DIRECTORY}/.* ${PROJECTS_DIRECTORY}/* 2>/dev/null | fzf --multi)
+    [[ -n "$projects" ]] && cursor -n $projects
+}
+
 function renameGitBranch() {
     oldBranchName=$1
     newBranchName=$2
