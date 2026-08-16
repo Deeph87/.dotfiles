@@ -70,3 +70,15 @@ pacman_install() {
         fi
     fi
 }
+
+function cssh() {
+    selection=$(fzf < ~/.ssh_pool)
+
+    # 2. Extraction de la commande (tout ce qui est après le premier ":")
+    commande=$(echo "$selection" | cut -d':' -f2-)
+
+    # 3. Exécution si non vide
+    if [ -n "$commande" ]; then
+        eval "$commande < /dev/tty"
+    fi
+}
