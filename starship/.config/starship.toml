@@ -86,6 +86,7 @@ Windows = "  "
 Arch = "  "
 NixOS = "  "
 Fedora = "  "
+Macos = "  "
 
 [jobs]
 format = '[$number$symbol ]($style)'
