@@ -27,4 +27,5 @@
     ci = commit
     cpb = !"git curbr | clip"
     curbr = rev-parse --abbrev-ref HEAD
+    ccommit = "!f() { git commit --trailer \"Co-authored-by: Cursor cursoragent@cursor.com\"  \"$@\"; }; f"
 

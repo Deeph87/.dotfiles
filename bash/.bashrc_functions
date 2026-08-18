@@ -36,6 +36,15 @@ function browse() {
     cd "$directory";
 }
 
+function cursor() {
+    echo "wesh"
+    setsid cursor "$@" > /dev/null 2>&1 &
+}
+
+function testjerem() {
+    cursor $@
+}
+
 function pcurs() {
     local projects
     projects=$(ls --color=never -ad ${PROJECTS_DIRECTORY}/.* ${PROJECTS_DIRECTORY}/* 2>/dev/null | fzf --multi)
