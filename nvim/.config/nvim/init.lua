@@ -14,9 +14,9 @@ vim.keymap.set('n', '<leader>tw', ':set wrap!<CR>', vim.tbl_extend("force", opts
 -- Navigation
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = 'Type basique' }))
 vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, vim.tbl_extend("force", opts, { desc = 'Signature' }))
-vim.keymap.set('n', '<leader>D', vim.lsp.buf.type_definition, vim.tbl_extend("force", opts, { desc = 'Définition type' }))
-vim.keymap.set('n', 'gd', vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = 'Définition var' }))
-vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = 'Implémentation' }))
+vim.keymap.set('n', '<leader>D', telescope.lsp_type_definitions, vim.tbl_extend("force", opts, { desc = 'Définition type' }))
+vim.keymap.set('n', 'gd', telescope.lsp_definitions, vim.tbl_extend("force", opts, { desc = 'Définition var' }))
+vim.keymap.set('n', 'gi', telescope.lsp_implementations, vim.tbl_extend("force", opts, { desc = 'Implémentation' }))
 vim.keymap.set('n', 'gr', telescope.lsp_references, vim.tbl_extend("force", opts, { desc = 'Références' }))
 -- vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
 --    border = "rounded", -- Rend la bordure de la popup arrondie
@@ -33,6 +33,17 @@ vim.keymap.set('n', '<leader>ff', function()
 end, { desc = 'Telescope find files' })
 vim.keymap.set('n', '<leader>fg', telescope.live_grep, {})
 vim.keymap.set('n', '<leader>fb', telescope.buffers, {})
+vim.keymap.set('n', '<leader>fe', function()
+    local path = vim.fn.expand('%:p:h')
+    if path == '' then
+        path = vim.loop.cwd()
+    end
+
+    require('telescope').extensions.file_browser.file_browser({
+        path = path,
+        select_buffer = true,
+    })
+end, vim.tbl_extend("force", opts, { desc = 'Arborescence fichiers' }))
 -- vim.keymap.set('n', '<leader>db', telescope.delete_buffer, {})
 vim.keymap.set('n', '<leader>fk', telescope.keymaps, { desc = 'Find keymaps' })
 require("catppuccin").setup {
