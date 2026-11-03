@@ -55,6 +55,8 @@ theme = Catppuccin Macchiato
 # theme = Catppuccin Frappe
 
 window-padding-balance = true
-window-padding-x = 10
-window-padding-y = 10
-maximize = true
+# window-padding-x = 10
+# window-padding-y = 10
+window-width = 140
+window-height = 35
+maximize = false
