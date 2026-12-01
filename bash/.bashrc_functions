@@ -91,3 +91,34 @@ function cssh() {
         eval "$commande < /dev/tty"
     fi
 }
+
+function stories() {
+    jira_search '{
+        "fields": ["summary", "assignee", "status"],
+        "jql": "type = Story AND project = PATAS AND statusCategory != Done"
+    }'
+}
+
+function exploit() {
+    jira_search '{
+        "fields": ["summary", "assignee", "status"],
+        "jql": "project = PAOSUP AND status in (Backlog, \"In progress\", Open, Pending, \"To Do\", \"To Release\", \"To Review\", \"To Test\", \"Waiting for support\") AND \"PA - Team in charge[Dropdown]\" = \"Analytics Storage\" order by created DESC"
+    }'
+}
+
+function jira_search() {
+    curl --request POST \
+    --silent \
+    --url 'https://tinypass.atlassian.net/rest/api/3/search/jql' \
+    --user ${YOUR_EMAIL}:${ATLASSIAN_API_TOKEN} \
+    --header 'Accept: application/json' \
+    --header 'Content-Type: application/json' \
+    --data "$1" \
+    | jq -r '.issues[] | "\(.key)\t\(.fields.assignee.displayName // "Unassigned")\t\(.fields.status.name)\t\(.fields.summary)\thttps://tinypass.atlassian.net/browse/\(.key)"' \
+    | column -t -s $'\t' \
+    | fzf -m --delimiter=$'\t' --with-nth=1,2,3,4,5 \
+        --preview $'printf "%-12s%s\\%-12s%s\\n%-12s%s\\n%-12s%s\\n%-12s%s\\n" "Key:" {1} "Assignee:" {2} "Status:" {3} "Summary:" {4} "URL:" {5}' \
+        --preview-window=down:6:wrap \
+    | cut -f4 \
+    | xargs -r -n1 xdg-open
+}

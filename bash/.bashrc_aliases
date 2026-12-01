@@ -27,10 +27,13 @@ alias psubl="cd ${PROJECTS_DIRECTORY}; browse .; subl -n -a ."
 alias wsubl="cd ${WORKBENCH_DIRECTORY}; browse .; subl -n -a ."
 alias subl="subl -n"
 alias pcode="cd ${PROJECTS_DIRECTORY}; browse .; code ."
+alias pagent="cd ${PROJECTS_DIRECTORY}; browse .; agent"
 alias pnvim="cd ${PROJECTS_DIRECTORY}; browse .; nvim ."
 alias wnvim="cd ${WORKBENCH_DIRECTORY}; browse .; nvim ."
 alias pzed="cd ${PROJECTS_DIRECTORY}; browse .; zed ."
 alias wzed="cd ${WORKBENCH_DIRECTORY}; browse .; zed ."
+
+alias obsidian="obsidian > /dev/null 2>&1 &"
 
 # Scripts
 alias git-tags="python $PROJECTS_DIRECTORY/python-toolbox/git/fetch_tags.py "
@@ -44,7 +47,9 @@ if [ $OSTYPE == "msys" ]; then
 else
     if grep -qi "microsoft\|wsl" /proc/version 2>/dev/null; then
         # Code spécifique à WSL
-        alias pidea="cd ${PROJECTS_DIRECTORY}; browse .; idea . > /dev/null 2>&1 &"
+	alias pidea='cd ${PROJECTS_DIRECTORY}; browse .; idea . > /dev/null 2>&1 &'
+	# alias pidea='cd ${PROJECTS_DIRECTORY}; browse .; "/mnt/c/Users/jhaudry/AppData/Local/Programs/IntelliJ IDEA/bin/idea64.exe" . > /dev/null 2>&1 &'
+	# alias pidear='cd ${PROJECTS_DIRECTORY}; browse .; "/mnt/c/Users/jhaudry/AppData/Local/Programs/IntelliJ IDEA 2/bin/idea64.exe" . > /dev/null 2>&1 &'
         alias psubl="cd ${PROJECTS_DIRECTORY}; browse .; subl.exe -n ."
     else
         # Code pour Linux natif
